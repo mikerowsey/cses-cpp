@@ -1,0 +1,49 @@
+{
+    "version": 6,
+
+    "configurePresets": [
+        {
+            "name": "apple",
+            "displayName": "Apple Clang",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/apple",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "llvm",
+            "displayName": "Homebrew LLVM",
+            "inherits": "apple",
+            "binaryDir": "${sourceDir}/build/llvm",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "/opt/homebrew/opt/llvm/bin/clang++"
+            }
+        },
+        {
+            "name": "gcc",
+            "displayName": "Homebrew GCC 16",
+            "inherits": "apple",
+            "binaryDir": "${sourceDir}/build/gcc",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "/opt/homebrew/bin/g++-16"
+            }
+        }
+    ],
+
+    "buildPresets": [
+        {
+            "name": "apple",
+            "configurePreset": "apple"
+        },
+        {
+            "name": "llvm",
+            "configurePreset": "llvm"
+        },
+        {
+            "name": "gcc",
+            "configurePreset": "gcc"
+        }
+    ]
+}
